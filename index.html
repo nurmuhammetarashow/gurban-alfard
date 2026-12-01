@@ -3,56 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gurban-Mandarin — демо ставки</title>
-  <meta name="description" content="Демонстрационный сайт спортивных ставок с виртуальным балансом">
+  <title>Gurban-Mandarin — Ставки на спорт</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="header">
-    <a class="brand" href="#"><span class="brand-mark">GM</span><span>GURBAN<span class="brand-light">MANDARIN</span></span></a>
-    <nav class="nav"><a class="active" href="#live">LIVE</a><a href="#sports">Спорт</a><a href="#betslip">Купон</a></nav>
-    <div class="balance"><span>Баланс</span><strong id="balance">10 000 $</strong></div>
+  <header class="topbar">
+    <a class="logo" href="#"><span>GM</span><strong>Gurban-Mandarin</strong></a>
+    <div class="top-actions">
+      <button class="demo-tag">Демо</button>
+      <div class="top-balance"><small>Баланс</small><b id="headerBalance">10 000 $</b></div>
+      <button class="account">Профиль</button>
+    </div>
   </header>
 
+  <nav class="main-nav">
+    <a class="active" href="#live">Топ</a>
+    <a href="#live">Live</a>
+    <a href="#matches">Спорт</a>
+    <a href="#">Киберспорт</a>
+    <a href="#">Результаты</a>
+  </nav>
+
   <main>
-    <section class="hero" id="live">
-      <div><span class="live-dot"></span> LIVE СЕЙЧАС</div>
-      <h1>Выберите исход.<br><em>Испытайте азарт.</em></h1>
-      <p>Демо-режим с виртуальной валютой. Никаких реальных ставок и выплат.</p>
+    <aside class="sports-menu">
+      <div class="menu-title">Спорт</div>
+      <button class="sport active" data-sport="Все"><span>🏆</span><b>Все события</b><small id="allCount">24</small></button>
+      <button class="sport" data-sport="Футбол"><span>⚽</span><b>Футбол</b><small>12</small></button>
+      <button class="sport" data-sport="Хоккей"><span>🏒</span><b>Хоккей</b><small>5</small></button>
+      <button class="sport" data-sport="Баскетбол"><span>🏀</span><b>Баскетбол</b><small>4</small></button>
+      <button class="sport" data-sport="Теннис"><span>🎾</span><b>Теннис</b><small>3</small></button>
+    </aside>
+
+    <section class="events" id="matches">
+      <div class="live-strip" id="live">
+        <div><span class="live-pulse"></span><strong>LIVE</strong></div>
+        <span>Матчей в прямом эфире: <b id="liveCount">6</b></span>
+      </div>
+
+      <div class="category-title">
+        <h1>Популярные матчи</h1>
+        <div class="tabs"><button class="active">Топ</button><button>Сегодня</button><button>Завтра</button></div>
+      </div>
+      <div id="matchList" class="match-list"></div>
     </section>
 
-    <div class="content">
-      <aside class="sports" id="sports">
-        <button class="sport active" data-sport="Все"><span>🏆</span><b>Все</b><small>12</small></button>
-        <button class="sport" data-sport="Футбол"><span>⚽</span><b>Футбол</b><small>8</small></button>
-        <button class="sport" data-sport="Баскетбол"><span>🏀</span><b>Баскетбол</b><small>3</small></button>
-        <button class="sport" data-sport="Хоккей"><span>🏒</span><b>Хоккей</b><small>5</small></button>
-        <button class="sport" data-sport="Теннис"><span>🎾</span><b>Теннис</b><small>4</small></button>
-      </aside>
-
-      <section class="matches">
-        <div class="section-title"><h2>Матчи сегодня</h2><button id="refresh">Обновить</button></div>
-        <div class="match-grid" id="matchGrid"></div>
-      </section>
-
-      <aside class="betslip" id="betslip">
-        <div class="slip-head"><h3>Купон <span id="count">0</span></h3><button id="clear">Очистить</button></div>
-        <div id="selections" class="empty"><div class="empty-icon">＋</div><p>Выберите исход из матча</p></div>
-        <div class="stake-area">
-          <label for="stake">Сумма ставки</label>
-          <div class="stake-input"><input id="stake" type="number" value="100" min="1"><span>$</span></div>
-          <div class="stake-presets"><button data-amount="100">100</button><button data-amount="500">500</button><button data-amount="1000">1000</button></div>
-          <div class="payout"><span>Возможный выигрыш</span><strong id="payout">0 $</strong></div>
-          <button class="place-bet" id="placeBet" disabled>Сделать ставку</button>
+    <aside class="coupon">
+      <div class="coupon-tabs"><button class="active">Купон <span id="couponCount">0</span></button><button>Мои ставки</button></div>
+      <div id="emptyCoupon" class="empty-coupon">
+        <div class="coupon-icon">🎫</div>
+        <b>Купон пуст</b>
+        <span>Выберите исход для создания ставки</span>
+      </div>
+      <div id="couponItems" class="coupon-items"></div>
+      <div class="coupon-form">
+        <div class="stake-row"><span>Сумма</span><button id="maxBet">Max</button></div>
+        <div class="stake-box"><input id="stake" type="number" value="100" min="1"><b>$</b></div>
+        <div class="quick-amounts">
+          <button data-value="100">100</button><button data-value="500">500</button><button data-value="1000">1000</button>
         </div>
-      </aside>
-    </div>
+        <div class="potential"><span>Возможный выигрыш</span><strong id="potential">0 $</strong></div>
+        <button id="placeBet" class="place-bet" disabled>Сделать ставку</button>
+        <p class="demo-warning">Демо-режим: без реальных денежных ставок</p>
+      </div>
+    </aside>
   </main>
 
-  <div class="toast" id="toast"></div>
+  <div id="toast" class="toast"></div>
   <script src="app.js"></script>
 </body>
 </html>
